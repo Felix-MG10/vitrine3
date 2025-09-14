@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Mariachi - Restaurant Mexicain Authentique</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-pepper-hot"></i>
+                <span>El Mariachi</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#univers">Notre Univers</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#evenements">Événements</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bannière animée -->
+    <section id="accueil" class="hero">
+        <div class="hero-video">
+            <video autoplay muted loop>
+                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">El Mariachi</h1>
+            <p class="hero-subtitle">L'authenticité mexicaine dans votre assiette</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('menu')">Découvrir notre menu</button>
+                <button class="btn-secondary" onclick="scrollToSection('reservation')">Réserver une table</button>
+            </div>
+        </div>
+        <div class="mariachi-music">
+            <audio id="mariachi-audio" loop>
+                <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+            </audio>
+            <button class="music-toggle" onclick="toggleMusic()">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section Notre Univers -->
+    <section id="univers" class="univers">
+        <div class="container">
+            <h2 class="section-title">Notre Univers</h2>
+            <div class="univers-content">
+                <div class="univers-text">
+                    <h3>Une passion pour la cuisine mexicaine</h3>
+                    <p>Depuis 1995, El Mariachi vous fait voyager au cœur du Mexique authentique. Notre chef, originaire de Guadalajara, perpétue les traditions culinaires transmises de génération en génération.</p>
+                    <p>Chaque plat raconte une histoire, chaque épice évoque un souvenir d'enfance. Nous sélectionnons avec soin nos ingrédients pour vous offrir une expérience gustative unique.</p>
+                    <div class="univers-features">
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>Ingrédients frais</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-fire"></i>
+                            <span>Recettes authentiques</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <span>Passion culinaire</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="univers-image">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=600" alt="Cuisine mexicaine">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu interactif -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Notre Menu</h2>
+            <div class="menu-categories">
+                <button class="menu-category active" data-category="entrees">Entrées</button>
+                <button class="menu-category" data-category="plats">Plats principaux</button>
+                <button class="menu-category" data-category="desserts">Desserts</button>
+                <button class="menu-category" data-category="boissons">Boissons</button>
+            </div>
+            
+            <div class="menu-items" id="menu-items">
+                <!-- Entrées -->
+                <div class="menu-section active" id="entrees">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400" alt="Guacamole">
+                        <div class="menu-item-content">
+                            <h3>Guacamole Artisanal</h3>
+                            <p>Avocats frais, tomates, oignons, coriandre et citron vert</p>
+                            <span class="price">8€</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400" alt="Quesadillas">
+                        <div class="menu-item-content">
+                            <h3>Quesadillas au Fromage</h3>
+                            <p>Tortillas grillées fourrées au fromage fondant</p>
+                            <span class="price">12€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plats principaux -->
+                <div class="menu-section" id="plats">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=400" alt="Tacos">
+                        <div class="menu-item-content">
+                            <h3>Tacos al Pastor</h3>
+                            <p>Porc mariné, ananas, oignons et coriandre</p>
+                            <span class="price">15€</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400" alt="Burritos">
+                        <div class="menu-item-content">
+                            <h3>Burrito Gigante</h3>
+                            <p>Riz, haricots, viande, fromage et salsa</p>
+                            <span class="price">18€</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400" alt="Enchiladas">
+                        <div class="menu-item-content">
+                            <h3>Enchiladas Verdes</h3>
+                            <p>Tortillas roulées, sauce verte et fromage</p>
+                            <span class="price">16€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-section" id="desserts">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400" alt="Flan">
+                        <div class="menu-item-content">
+                            <h3>Flan Caramélisé</h3>
+                            <p>Crème caramel traditionnelle mexicaine</p>
+                            <span class="price">7€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boissons -->
+                <div class="menu-section" id="boissons">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400" alt="Margarita">
+                        <div class="menu-item-content">
+                            <h3>Margarita Classique</h3>
+                            <p>Tequila, triple sec et citron vert</p>
+                            <span class="price">9€</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module de réservation -->
+    <section id="reservation" class="reservation">
+        <div class="container">
+            <h2 class="section-title">Réserver une table</h2>
+            <div class="reservation-form">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Votre email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Votre téléphone" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="time" id="time" name="time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <select id="guests" name="guests" required>
+                            <option value="">Nombre de personnes</option>
+                            <option value="1">1 personne</option>
+                            <option value="2">2 personnes</option>
+                            <option value="3">3 personnes</option>
+                            <option value="4">4 personnes</option>
+                            <option value="5+">5+ personnes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Message spécial (anniversaire, etc.)"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Confirmer la réservation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Soirées à Thème -->
+    <section id="evenements" class="evenements">
+        <div class="container">
+            <h2 class="section-title">Soirées à Thème</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400" alt="Musique live">
+                    </div>
+                    <div class="event-content">
+                        <h3>Mariachi Live</h3>
+                        <p class="event-date">Tous les vendredis</p>
+                        <p>Venez danser au rythme des mariachis traditionnels</p>
+                        <span class="event-time">20h - 23h</span>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400" alt="Tequila night">
+                    </div>
+                    <div class="event-content">
+                        <h3>Tequila Night</h3>
+                        <p class="event-date">Tous les samedis</p>
+                        <p>Dégustation de tequilas premium et cocktails</p>
+                        <span class="event-time">21h - 01h</span>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400" alt="Danse">
+                    </div>
+                    <div class="event-content">
+                        <h3>Fiesta Latina</h3>
+                        <p class="event-date">Dernier dimanche du mois</p>
+                        <p>Cours de salsa et bachata pour tous niveaux</p>
+                        <span class="event-time">18h - 20h</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie photo & vidéo -->
+    <section id="galerie" class="galerie">
+        <div class="container">
+            <h2 class="section-title">Notre Galerie</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400" alt="Décorations mexicaines">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=400" alt="Tacos">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400" alt="Guacamole">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400" alt="Ambiance">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400" alt="Cactus">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=400" alt="Sombreros">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avis clients -->
+    <section class="avis">
+        <div class="container">
+            <h2 class="section-title">Avis de nos clients</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Une expérience culinaire exceptionnelle ! Les tacos sont divins et l'ambiance est festive. Je recommande vivement !"</p>
+                    <span class="client-name">- Marie L.</span>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Le meilleur restaurant mexicain que j'ai jamais visité. Service impeccable et plats authentiques."</p>
+                    <span class="client-name">- Pierre D.</span>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Parfait pour une soirée entre amis. La musique live et les margaritas sont fantastiques !"</p>
+                    <span class="client-name">- Sophie M.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section équipe -->
+    <section class="equipe">
+        <div class="container">
+            <h2 class="section-title">Notre Équipe</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300" alt="Chef Carlos">
+                    <h3>Chef Carlos</h3>
+                    <p>Originaire de Guadalajara, il apporte 20 ans d'expérience culinaire</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300" alt="Maria">
+                    <h3>Maria</h3>
+                    <p>Notre experte en cocktails et service client</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" alt="Jose">
+                    <h3>Jose</h3>
+                    <p>Spécialiste des grillades et des sauces piquantes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localisation -->
+    <section class="localisation">
+        <div class="container">
+            <h2 class="section-title">Nous Trouver</h2>
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>El Mariachi</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Rue de la Fiesta, 75001 Paris</p>
+                    <p><i class="fas fa-phone"></i> 01 23 45 67 89</p>
+                    <p><i class="fas fa-envelope"></i> contact@elmariachi.fr</p>
+                    <div class="horaires">
+                        <h4>Horaires d'ouverture :</h4>
+                        <p>Lundi - Vendredi : 12h - 14h30 / 19h - 23h</p>
+                        <p>Samedi - Dimanche : 12h - 23h30</p>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <div id="map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.3522219!3d48.856614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDjCsDUxJzIzLjgiTiAywrAyMScwOC4wIkU!5e0!3m2!1sfr!2sfr!4v1234567890" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>El Mariachi</h3>
+                    <p>L'authenticité mexicaine dans votre assiette depuis 1995</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#menu">Entrées</a></li>
+                        <li><a href="#menu">Plats principaux</a></li>
+                        <li><a href="#menu">Desserts</a></li>
+                        <li><a href="#menu">Boissons</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Événements</h4>
+                    <ul>
+                        <li><a href="#evenements">Mariachi Live</a></li>
+                        <li><a href="#evenements">Tequila Night</a></li>
+                        <li><a href="#evenements">Fiesta Latina</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>123 Rue de la Fiesta</p>
+                    <p>75001 Paris</p>
+                    <p>01 23 45 67 89</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 El Mariachi. Tous droits réservés.</p>
+                <button class="btn-cta" onclick="scrollToSection('reservation')">Commandez en ligne</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
